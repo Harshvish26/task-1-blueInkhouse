@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Features | ACIE Engine</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: "Inter", sans-serif; }
+        .feature-card {
+            background: linear-gradient(180deg, rgba(16, 16, 34, 0.8) 0%, rgba(10, 10, 10, 0.9) 100%);
+            border: 1px solid #1f1f1f;
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            border-color: #6366f1;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.3);
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-b from-[#0c0c1d] to-[#050505] text-[#eaeaea] leading-relaxed min-h-screen">
+
+    <div class="max-w-6xl mx-auto px-5 py-20">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div class="space-y-6">
+                <div class="flex">
+                    <div class="px-4 py-2 rounded-full bg-sky-500/15 text-sky-400 text-xs font-bold tracking-widest border border-sky-500/20 uppercase">
+                        Powerful Capabilities
+                    </div>
+                </div>
+
+                <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight">
+                    Next-Gen AI 
+                    <span class="bg-gradient-to-r from-purple-400 to-sky-400 bg-clip-text text-transparent">
+                        Intelligence
+                    </span>
+                </h1>
+            </div>
+
+            <div class="flex shrink-0">
+                <a href="/" class="flex items-center gap-3 text-slate-400 hover:text-indigo-400 transition-all font-medium group bg-white/5 pr-5 pl-2 py-2 rounded-full border border-white/10 hover:border-indigo-500/30 shadow-lg">
+                    <div class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center group-hover:bg-indigo-500/20 transition-all">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </div>
+                    <div class="text-left leading-tight">
+                        <span class="block text-sm font-bold">Back to Home</span>
+                        <span class="text-[9px] text-slate-600 uppercase tracking-widest">Return to ACIE</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <p class="text-gray-400 text-lg max-w-2xl mb-16">
+            ACIE Engine connects learning, skill development, and career outcomes into a single intelligent ecosystem.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="feature-card rounded-2xl p-8 relative overflow-hidden group">
+                <div class="text-4xl mb-6">📄</div>
+                <h3 class="text-xl font-bold mb-3 text-white">Resume Intelligence</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Our AI scans your resume to detect skill gaps and provides a comprehensive audit score tailored to your target industry role.
+                </p>
+                <div class="mt-6 flex items-center text-xs font-bold text-purple-400 uppercase tracking-wider">
+                    Powered by Gemini 2.5 Flash
+                </div>
+            </div>
+
+            <div class="feature-card rounded-2xl p-8 relative overflow-hidden group">
+                <div class="text-4xl mb-6">⚡</div>
+                <h3 class="text-xl font-bold mb-3 text-white">Adaptive AI Quizzes</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Say goodbye to static testing. ACIE adjusts question difficulty based on your real-time performance to optimize your learning path.
+                </p>
+                <div class="mt-6 flex items-center text-xs font-bold text-sky-400 uppercase tracking-wider">
+                    Dynamic Learning Layer
+                </div>
+            </div>
+
+            <div class="feature-card rounded-2xl p-8 relative overflow-hidden group">
+                <div class="text-4xl mb-6">📊</div>
+                <h3 class="text-xl font-bold mb-3 text-white">Real-time Readiness</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Your strength score is calculated based on skill relevance and project depth, updating dynamically on your dashboard.
+                </p>
+                <div class="mt-6 flex items-center text-xs font-bold text-emerald-400 uppercase tracking-wider">
+                    Measurable Outcomes
+                </div>
+            </div>
+
+            <div class="feature-card rounded-2xl p-8 relative overflow-hidden group">
+                <div class="text-4xl mb-6">🎯</div>
+                <h3 class="text-xl font-bold mb-3 text-white">Weak Topic Detection</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    The system identifies potential interview roadblocks and generates a targeted list of "Weak Topics" in your intelligence report.
+                </p>
+                <div class="mt-6 flex items-center text-xs font-bold text-amber-400 uppercase tracking-wider">
+                    Strategic Preparation
+                </div>
+            </div>
+
+            <div class="feature-card rounded-2xl p-8 relative overflow-hidden group">
+                <div class="text-4xl mb-6">🖥️</div>
+                <h3 class="text-xl font-bold mb-3 text-white">Unified Experience</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Monitor your progress, global ranks, and upcoming assignments in one centralized hub, all secured with advanced JWT encryption.
+                </p>
+                <div class="mt-6 flex items-center text-xs font-bold text-indigo-400 uppercase tracking-wider">
+                    Secure & Centralized
+                </div>
+            </div>
+
+            <div class="feature-card rounded-2xl p-8 relative overflow-hidden group">
+                <div class="text-4xl mb-6">🗺️</div>
+                <h3 class="text-xl font-bold mb-3 text-white">AI Career Roadmap</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Receive personalized study plans tailored to your career goals, ensuring you always know exactly what and when to study.
+                </p>
+                <div class="mt-6 flex items-center text-xs font-bold text-rose-400 uppercase tracking-wider">
+                    Personalized Guidance
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-20 text-center glass-card bg-indigo-600/10 border border-indigo-500/20 p-12 rounded-[40px] shadow-2xl">
+            <h2 class="text-3xl font-bold mb-4">Ready to measure your readiness?</h2>
+            <p class="text-gray-400 mb-8">Don't wait. Start your AI-powered career analysis and track your professional journey today.</p>
+            <a href="/register" class="inline-block bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-10 py-4 rounded-2xl transition-all transform hover:scale-105 shadow-lg shadow-indigo-500/20">
+                START AI ANALYSIS 🚀
+            </a>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+
+    <script>
+        // Initialize Lucide Icons
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
+
+

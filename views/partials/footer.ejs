@@ -1,0 +1,85 @@
+</div>
+<footer
+    class="px-6 md:px-16 lg:px-24 xl:px-32 w-full text-sm text-[var(--text-muted)] bg-[var(--bg-color)] pt-20 border-t border-[var(--border-color)] relative overflow-hidden">
+    <!-- Subtle gradient accent -->
+    <div
+        class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-px bg-gradient-to-r from-transparent via-indigo-500/50 to-transparent">
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-14 max-w-7xl mx-auto">
+
+        <div class="sm:col-span-2 lg:col-span-1">
+            <div class="flex items-center gap-2 mb-6">
+                <div
+                    class="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
+                    <i data-lucide="brain" class="w-4 h-4 text-white"></i>
+                </div>
+                <span class="text-2xl font-black text-[var(--text-main)] tracking-tighter">ACIE <span
+                        class="gradient-text">Engine</span></span>
+            </div>
+            <p class="text-sm/7 mt-6 text-[var(--text-muted)] font-medium">
+                The AI Career Intelligence Engine (ACIE) is an adaptive platform connecting skill development with
+                interview performance. Build your career path with AI-driven insights.
+            </p>
+        </div>
+
+        <div class="flex flex-col lg:items-center">
+            <div class="flex flex-col text-sm space-y-2.5">
+                <h2
+                    class="font-black text-[var(--text-main)] mb-6 text-xs uppercase tracking-[0.2em] flex items-center gap-2">
+                    <i data-lucide="compass" class="w-4 h-4 text-indigo-500"></i> Resources
+                </h2>
+                <a class="hover:text-indigo-500 transition flex items-center gap-2 font-semibold" href="/quizzes">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-500/50"></i> Adaptive Learning
+                </a>
+                <a class="hover:text-indigo-500 transition flex items-center gap-2 font-semibold" href="/analysis">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5 text-indigo-500/50"></i> Resume Intelligence
+                </a>
+                <a class="hover:text-indigo-500 transition flex items-center gap-2 font-semibold" href="/assignments">
+                    <i data-lucide="mic" class="w-3.5 h-3.5 text-indigo-500/50"></i> Interview Prep
+                </a>
+                <a class="hover:text-indigo-500 transition flex items-center gap-2 font-semibold" href="/dashboard">
+                    <i data-lucide="layout-dashboard" class="w-3.5 h-3.5 text-indigo-500/50"></i> Student Dashboard
+                </a>
+            </div>
+        </div>
+
+        <div>
+            <h2
+                class="font-black text-[var(--text-main)] mb-6 text-xs uppercase tracking-[0.2em] flex items-center gap-2">
+                <i data-lucide="rocket" class="w-4 h-4 text-indigo-500"></i> Master Your Career
+            </h2>
+            <div class="text-sm space-y-6 max-w-sm">
+                <p class="text-[var(--text-muted)] text-xs font-medium mb-6">Get personalized study plans and AI-powered
+                    assignment alerts directly in your
+                    inbox</p>
+                <div class="flex items-center gap-2 p-2 rounded-2xl glass-strong border border-[var(--border-color)]">
+                    <input
+                        class="bg-transparent outline-none w-full py-2 rounded-xl px-4 text-[var(--text-main)] placeholder-[var(--text-muted)] text-sm font-medium"
+                        type="email" placeholder="Your college email">
+                    <button
+                        class="bg-gradient-to-r from-indigo-600 to-indigo-500 px-6 py-2.5 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:from-indigo-500 hover:to-indigo-400 transition shadow-xl shadow-indigo-600/20 active:scale-95">Join</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="py-10 text-center border-t mt-20 border-[var(--border-color)]">
+        <p class="text-[var(--text-muted)] text-[10px] font-black uppercase tracking-[0.25em]">Copyright 2026 &copy;
+            <span class="gradient-text">NavKalpana
+                Hackathon</span> | Conducted by NIIST Powered by RICR
+        </p>
+    </div>
+</footer>
+
+<script>
+    function logout() {
+        localStorage.clear();
+        window.location.href = "/";
+    }
+    // Re-init lucide icons for footer
+    document.addEventListener('DOMContentLoaded', () => {
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+</script>
+

@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Publish With Us | Blue Ink House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #0a0a0f;
+      --ink-light:  #111118;
+      --ink-mid:    #16161f;
+      --blue:       #1a6bff;
+      --blue-light: #4d8fff;
+      --blue-glow:  rgba(26,107,255,0.22);
+      --gold:       #c9a84c;
+      --gold-light: #e8c97a;
+      --text:       #e8e4dc;
+      --text-muted: #7a7890;
+      --text-dim:   #4a4860;
+      --border:     rgba(255,255,255,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ink);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--ink); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 2px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 72px;
+      background: rgba(10,10,15,0.75);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      animation: slideDown 0.5s ease both;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--text); letter-spacing: -0.02em;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--blue), #0040cc);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 20px var(--blue-glow);
+    }
+    .logo-icon svg { width: 18px; height: 18px; color: white; }
+    .nav-logo .house { color: var(--blue-light); }
+    .nav-links { display: flex; align-items: center; gap: 40px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.875rem; font-weight: 500;
+      color: var(--text-muted); transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--blue-light); }
+    .nav-actions { display: flex; align-items: center; gap: 16px; }
+    .btn-ghost {
+      background: none; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500;
+      color: var(--text-muted); text-decoration: none; transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--text); }
+    .btn-primary {
+      background: var(--blue); color: white; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600;
+      padding: 10px 24px; border-radius: 100px; text-decoration: none;
+      transition: all 0.2s; box-shadow: 0 0 20px var(--blue-glow);
+    }
+    .btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(26,107,255,0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(201,168,76,0.07) 0%, transparent 60%),
+        var(--ink);
+    }
+    /* floating ink blobs */
+    .blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); pointer-events: none;
+    }
+    .blob-1 { width: 320px; height: 320px; top: 10%; left: 5%; background: rgba(26,107,255,0.06); }
+    .blob-2 { width: 280px; height: 280px; bottom: 15%; right: 8%; background: rgba(201,168,76,0.05); }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 800px; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(26,107,255,0.1);
+      border: 1px solid rgba(26,107,255,0.2);
+      color: var(--blue-light);
+      padding: 5px 14px; border-radius: 100px;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: fadeUp 0.5s 0.1s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -0.03em; color: var(--text);
+      margin-bottom: 20px;
+      animation: fadeUp 0.5s 0.2s ease both;
+    }
+    .hero-title .accent { color: var(--blue-light); font-style: italic; }
+    .hero-title .gold   { color: var(--gold-light); }
+
+    .hero-desc {
+      font-size: 1.05rem; color: var(--text-muted);
+      max-width: 560px; margin: 0 auto 40px;
+      line-height: 1.75;
+      animation: fadeUp 0.5s 0.3s ease both;
+    }
+
+    .hero-actions {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; flex-wrap: wrap;
+      animation: fadeUp 0.5s 0.4s ease both;
+    }
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue); color: white; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 700;
+      padding: 14px 32px; border-radius: 100px; text-decoration: none;
+      transition: all 0.25s; box-shadow: 0 0 40px var(--blue-glow);
+    }
+    .btn-cta:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 0 60px rgba(26,107,255,0.4); }
+    .btn-cta svg { width: 16px; height: 16px; }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border); cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
+      padding: 14px 32px; border-radius: 100px; text-decoration: none;
+      transition: all 0.25s;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); }
+
+    /* hero mini stats */
+    .hero-stats {
+      display: flex; align-items: center; justify-content: center;
+      gap: 40px; margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.5s 0.5s ease both;
+    }
+    .h-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; color: var(--blue-light);
+      line-height: 1;
+    }
+    .h-stat-label {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-dim); margin-top: 4px;
+    }
+
+    /* ─── SECTION COMMONS ─── */
+    .section {
+      padding: 100px 48px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-tag {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--blue-light); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+      color: var(--text); margin-bottom: 14px; line-height: 1.2;
+    }
+    .section-title .accent { color: var(--blue-light); }
+    .section-subtitle {
+      font-size: 0.95rem; color: var(--text-muted);
+      max-width: 520px; margin: 0 auto; line-height: 1.75;
+    }
+
+    /* ─── WHY CARDS ─── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .why-card {
+      background: var(--ink-mid);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 32px 26px;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .why-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(26,107,255,0.4), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .why-card:hover { border-color: rgba(26,107,255,0.25); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.35); }
+    .why-card:hover::before { opacity: 1; }
+
+    .why-icon {
+      width: 52px; height: 52px;
+      background: rgba(26,107,255,0.1);
+      border: 1px solid rgba(26,107,255,0.15);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; font-size: 1.4rem;
+      transition: all 0.3s;
+    }
+    .why-card:hover .why-icon { background: rgba(26,107,255,0.2); box-shadow: 0 0 20px var(--blue-glow); }
+    .why-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 10px;
+    }
+    .why-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ─── PROCESS STEPS ─── */
+    .process-wrap { background: var(--ink-light); }
+    .process-inner { max-width: 1200px; margin: 0 auto; padding: 100px 48px; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0; position: relative;
+    }
+    /* connecting line */
+    .steps-grid::before {
+      content: '';
+      position: absolute; top: 36px; left: 10%; right: 10%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blue), var(--gold-light), var(--blue), transparent);
+      opacity: 0.25;
+    }
+
+    .step-card {
+      text-align: center; padding: 0 20px 0;
+      position: relative;
+    }
+    .step-num-wrap {
+      position: relative; display: inline-block; margin-bottom: 24px;
+    }
+    .step-num {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--ink-mid);
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900; color: var(--blue-light);
+      transition: all 0.3s;
+      position: relative; z-index: 1;
+    }
+    .step-card:hover .step-num {
+      border-color: var(--blue);
+      background: rgba(26,107,255,0.12);
+      box-shadow: 0 0 24px var(--blue-glow);
+      color: white;
+    }
+    .step-icon { font-size: 1.6rem; margin-bottom: 16px; }
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 8px;
+    }
+    .step-text { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ─── PACKAGES ─── */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .pkg-card {
+      background: var(--ink-mid);
+      border: 1px solid var(--border);
+      border-radius: 24px; padding: 36px 28px;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .pkg-card.featured {
+      border-color: rgba(26,107,255,0.4);
+      background: linear-gradient(160deg, rgba(26,107,255,0.08) 0%, var(--ink-mid) 60%);
+    }
+    .pkg-card.featured::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--blue-light));
+    }
+    .pkg-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0,0,0,0.4); }
+    .pkg-badge {
+      display: inline-block;
+      background: var(--blue); color: white;
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .pkg-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--text); margin-bottom: 6px;
+    }
+    .pkg-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 24px; }
+    .pkg-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 900; color: var(--blue-light);
+      margin-bottom: 4px; line-height: 1;
+    }
+    .pkg-price-note { font-size: 0.75rem; color: var(--text-dim); margin-bottom: 28px; }
+    .pkg-features { list-style: none; margin-bottom: 28px; }
+    .pkg-features li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.83rem; color: var(--text-muted);
+      padding: 7px 0; border-bottom: 1px solid var(--border);
+    }
+    .pkg-features li:last-child { border: none; }
+    .pkg-features li svg { width: 14px; height: 14px; color: var(--blue-light); flex-shrink: 0; margin-top: 2px; }
+    .pkg-btn {
+      display: block; width: 100%; text-align: center;
+      background: rgba(26,107,255,0.15);
+      border: 1px solid rgba(26,107,255,0.3); color: var(--blue-light);
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600;
+      padding: 13px; border-radius: 12px; text-decoration: none;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .pkg-btn:hover, .pkg-card.featured .pkg-btn {
+      background: var(--blue); border-color: var(--blue); color: white;
+    }
+    .pkg-card.featured .pkg-btn:hover { background: var(--blue-light); }
+
+    /* ─── FORM SECTION ─── */
+    .form-section { background: var(--ink-light); }
+    .form-inner {
+      max-width: 1200px; margin: 0 auto; padding: 100px 48px;
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 60px; align-items: start;
+    }
+
+    .form-left .fl-tag {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--blue-light); margin-bottom: 12px;
+    }
+    .form-left .fl-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 700; color: var(--text);
+      line-height: 1.2; margin-bottom: 16px;
+    }
+    .form-left .fl-title em { color: var(--blue-light); font-style: italic; }
+    .form-left .fl-desc {
+      font-size: 0.88rem; color: var(--text-muted);
+      line-height: 1.75; margin-bottom: 32px;
+    }
+    .fl-promise {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .promise-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 0.83rem; color: var(--text-muted); line-height: 1.5;
+    }
+    .promise-item .pi-icon {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: rgba(26,107,255,0.1);
+      border: 1px solid rgba(26,107,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 0.8rem;
+    }
+
+    /* ─── FORM ─── */
+    .form-card {
+      background: var(--ink-mid);
+      border: 1px solid var(--border);
+      border-radius: 24px; padding: 44px 40px;
+      position: relative; overflow: hidden;
+    }
+    .form-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue), var(--gold-light), transparent);
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--text); margin-bottom: 6px;
+    }
+    .form-subtitle { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 32px; line-height: 1.6; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block; font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-dim); margin-bottom: 8px;
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 13px 16px;
+      color: var(--text); font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem; outline: none; transition: all 0.25s;
+      -webkit-appearance: none;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-dim); }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: rgba(26,107,255,0.5);
+      background: rgba(26,107,255,0.04);
+      box-shadow: 0 0 0 3px rgba(26,107,255,0.08);
+    }
+    .form-textarea { resize: vertical; min-height: 110px; }
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234a4860' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center; cursor: pointer;
+    }
+    .form-select option { background: var(--ink-mid); color: var(--text); }
+
+    /* File upload */
+    .file-upload-wrap {
+      border: 2px dashed var(--border);
+      border-radius: 12px; padding: 28px 20px;
+      text-align: center; cursor: pointer;
+      transition: all 0.25s; position: relative;
+    }
+    .file-upload-wrap:hover { border-color: rgba(26,107,255,0.4); background: rgba(26,107,255,0.03); }
+    .file-upload-wrap.drag-over { border-color: var(--blue); background: rgba(26,107,255,0.06); }
+    .file-upload-wrap input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .file-upload-wrap svg { width: 28px; height: 28px; color: var(--blue-light); margin: 0 auto 10px; display: block; opacity: 0.7; }
+    .file-upload-wrap .fu-title { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px; }
+    .file-upload-wrap .fu-title span { color: var(--blue-light); font-weight: 600; }
+    .file-upload-wrap .fu-note { font-size: 0.7rem; color: var(--text-dim); }
+    #fileName { font-size: 0.78rem; color: var(--blue-light); margin-top: 8px; font-weight: 500; }
+
+    .btn-submit {
+      width: 100%; background: var(--blue); color: white; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 700;
+      padding: 15px 32px; border-radius: 12px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      transition: all 0.25s; box-shadow: 0 0 30px var(--blue-glow);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin-top: 8px;
+    }
+    .btn-submit:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(26,107,255,0.35); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-submit svg { width: 16px; height: 16px; }
+
+    .dots { display: inline-flex; gap: 4px; }
+    .dots span {
+      width: 5px; height: 5px; background: white; border-radius: 50%;
+      animation: dot 1.2s infinite;
+    }
+    .dots span:nth-child(2) { animation-delay: 0.2s; }
+    .dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes dot { 0%,80%,100% { transform: scale(0.6); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .section, .process-inner { padding: 80px 20px; }
+      .form-inner { grid-template-columns: 1fr; padding: 60px 20px; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-card { padding: 28px 20px; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .steps-grid::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">
+    <div class="logo-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    </div>
+    Blue Ink <span class="house">House</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/books">Books</a></li>
+    <li><a href="/publish" class="active">Publish</a></li>
+    <li><a href="/authors">Authors Corner</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="/login" class="btn-ghost">Log In</a>
+    <a href="/signup" class="btn-primary">Sign Up</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-tag">
+      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      For Authors
+    </div>
+
+    <h1 class="hero-title">
+      Your Story<br/>Deserves to be
+      <span class="accent"><br/>Published.</span>
+    </h1>
+
+    <p class="hero-desc">
+      Turn your manuscript into a professionally published book. We handle editing, design, distribution and marketing — you just write.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#submit-form" class="btn-cta">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Submit Your Manuscript
+      </a>
+      <a href="#packages" class="btn-outline">View Packages</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="h-stat-num">50+</div>
+        <div class="h-stat-label">Books Published</div>
+      </div>
+      <div>
+        <div class="h-stat-num">98%</div>
+        <div class="h-stat-label">Author Satisfaction</div>
+      </div>
+      <div>
+        <div class="h-stat-num">15</div>
+        <div class="h-stat-label">Global Markets</div>
+      </div>
+      <div>
+        <div class="h-stat-num">7</div>
+        <div class="h-stat-label">Days Review Time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY PUBLISH ═══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-title">Everything Your Book <span class="accent">Needs to Shine</span></h2>
+    <p class="section-subtitle">We combine boutique care with global reach to give every manuscript its best chance at success.</p>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">✍️</div>
+      <div class="why-title">Professional Editing</div>
+      <div class="why-text">Our expert editors refine your manuscript — grammar, flow, structure — ensuring the best reader experience.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌍</div>
+      <div class="why-title">Global Distribution</div>
+      <div class="why-text">Your book reaches readers on Amazon, Barnes & Noble, Flipkart and 15+ international markets.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <div class="why-title">Transparent Royalties</div>
+      <div class="why-text">Fair, clear royalty structure. You see exactly what you earn on every single sale, no hidden deductions.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎨</div>
+      <div class="why-title">Stunning Cover Design</div>
+      <div class="why-text">Award-winning designers craft covers that capture your story's soul and stand out on every shelf.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📣</div>
+      <div class="why-title">Strategic Marketing</div>
+      <div class="why-text">From social campaigns to press releases — we promote your book to the right audience at the right time.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏷️</div>
+      <div class="why-title">Author Branding</div>
+      <div class="why-text">Build your identity as an author. We help you create a lasting personal brand that grows with your writing career.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PROCESS ═══ -->
+<div class="process-wrap">
+  <div class="process-inner">
+    <div class="section-header">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title">Your Publishing <span class="accent">Journey</span></h2>
+      <p class="section-subtitle">From raw manuscript to published masterpiece — here's every step we take together.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div style="margin-top:20px">
+          <div class="step-icon">📄</div>
+          <div class="step-title">Submit Manuscript</div>
+          <div class="step-text">Upload your manuscript through our form. We accept Word docs and PDFs. Our team reviews within 7 days.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div style="margin-top:20px">
+          <div class="step-icon">✏️</div>
+          <div class="step-title">Editing & Refinement</div>
+          <div class="step-text">Our editors polish your manuscript for language, consistency and flow — while preserving your unique voice.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div style="margin-top:20px">
+          <div class="step-icon">🎨</div>
+          <div class="step-title">Design & Formatting</div>
+          <div class="step-text">Professional cover design, interior layout and formatting for both print and digital formats.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div style="margin-top:20px">
+          <div class="step-icon">🚀</div>
+          <div class="step-title">Publish & Promote</div>
+          <div class="step-text">Your book goes live globally. We launch a marketing campaign and you start earning royalties from day one.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PACKAGES ═══ -->
+<div class="section" id="packages">
+  <div class="section-header">
+    <div class="section-tag">Publishing Plans</div>
+    <h2 class="section-title">Choose Your <span class="accent">Package</span></h2>
+    <p class="section-subtitle">Flexible plans designed for every kind of author — from first-timers to seasoned writers.</p>
+  </div>
+
+  <div class="packages-grid">
+    <!-- Starter -->
+    <div class="pkg-card">
+      <div class="pkg-name">Starter</div>
+      <div class="pkg-desc">Perfect for first-time authors who want a professional launch without the complexity.</div>
+      <div class="pkg-price">₹9,999</div>
+      <div class="pkg-price-note">One-time publishing fee</div>
+      <ul class="pkg-features">
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Manuscript Proofreading</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Basic Cover Design</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> eBook + Print Format</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Amazon & Flipkart Listing</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> 60% Royalties</li>
+      </ul>
+      <a href="#submit-form" class="pkg-btn">Get Started</a>
+    </div>
+
+    <!-- Pro (featured) -->
+    <div class="pkg-card featured">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-name">Professional</div>
+      <div class="pkg-desc">Full-service publishing for authors who want the best — editing, design, marketing all included.</div>
+      <div class="pkg-price">₹24,999</div>
+      <div class="pkg-price-note">One-time publishing fee</div>
+      <ul class="pkg-features">
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Full Developmental Editing</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Premium Cover Design</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Global Distribution (15+ Markets)</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Social Media Launch Campaign</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Author Website Page</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> 70% Royalties</li>
+      </ul>
+      <a href="#submit-form" class="pkg-btn">Choose Professional</a>
+    </div>
+
+    <!-- Premium -->
+    <div class="pkg-card">
+      <div class="pkg-name">Elite</div>
+      <div class="pkg-desc">For established authors who demand the highest level of service, exposure and ongoing support.</div>
+      <div class="pkg-price">₹49,999</div>
+      <div class="pkg-price-note">One-time publishing fee</div>
+      <ul class="pkg-features">
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Everything in Professional</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Dedicated Author Manager</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Press Release & Media Outreach</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Bookstore Physical Placement</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> 1-Year Marketing Support</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> 80% Royalties</li>
+      </ul>
+      <a href="#submit-form" class="pkg-btn">Go Elite</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FORM ═══ -->
+<div class="form-section" id="submit-form">
+  <div class="form-inner">
+
+    <!-- Left info -->
+    <div class="form-left">
+      <div class="fl-tag">Submit Manuscript</div>
+      <h2 class="fl-title">Ready to Share<br/>Your <em>Story?</em></h2>
+      <p class="fl-desc">Fill in the form and our editorial team will review your manuscript within 7 working days. No commitment required.</p>
+
+      <div class="fl-promise">
+        <div class="promise-item">
+          <div class="pi-icon">⚡</div>
+          <div>7-day review turnaround — we respect your time.</div>
+        </div>
+        <div class="promise-item">
+          <div class="pi-icon">🔒</div>
+          <div>Your manuscript is completely confidential and secure.</div>
+        </div>
+        <div class="promise-item">
+          <div class="pi-icon">💬</div>
+          <div>Detailed feedback provided even if we can't proceed.</div>
+        </div>
+        <div class="promise-item">
+          <div class="pi-icon">✅</div>
+          <div>No hidden fees — transparent process from day one.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-card">
+      <div class="form-title">Submit Your Manuscript</div>
+      <div class="form-subtitle">Tell us about your book and upload your manuscript to get started.</div>
+
+      <form id="publishForm" action="/submit-book" method="POST" enctype="multipart/form-data">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Author Name</label>
+            <input type="text" name="authorName" class="form-input" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" name="email" class="form-input" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" name="phone" class="form-input" placeholder="+91 00000 00000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Publishing Package</label>
+            <select name="package" class="form-select form-input">
+              <option value="" disabled selected>Select package</option>
+              <option>Starter — ₹9,999</option>
+              <option>Professional — ₹24,999</option>
+              <option>Elite — ₹49,999</option>
+              <option>Just Exploring</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Book Title</label>
+            <input type="text" name="bookTitle" class="form-input" placeholder="Your book title" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Genre</label>
+            <select name="genre" class="form-select form-input">
+              <option value="" disabled selected>Select genre</option>
+              <option>Romance</option>
+              <option>Fiction</option>
+              <option>Poetry</option>
+              <option>Drama</option>
+              <option>Self Help</option>
+              <option>Non-Fiction</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Book Description</label>
+          <textarea name="description" class="form-textarea" placeholder="Briefly describe your book — plot, theme, target audience..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Upload Manuscript</label>
+          <div class="file-upload-wrap" id="fileWrap">
+            <input type="file" name="manuscript" accept=".pdf,.doc,.docx" id="fileInput" onchange="handleFile(this)" />
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <div class="fu-title"><span>Click to upload</span> or drag & drop</div>
+            <div class="fu-note">PDF, DOC, DOCX — Max 50MB</div>
+            <div id="fileName"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Submit Manuscript
+        </button>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+  function handleFile(input) {
+    const fn = document.getElementById('fileName');
+    if (input.files && input.files[0]) {
+      fn.textContent = '✓ ' + input.files[0].name;
+    }
+  }
+
+  // Drag & drop styling
+  const wrap = document.getElementById('fileWrap');
+  wrap.addEventListener('dragover', e => { e.preventDefault(); wrap.classList.add('drag-over'); });
+  wrap.addEventListener('dragleave', () => wrap.classList.remove('drag-over'));
+  wrap.addEventListener('drop', () => wrap.classList.remove('drag-over'));
+
+  document.getElementById('publishForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = `<div class="dots"><span></span><span></span><span></span></div> Submitting...`;
+
+    setTimeout(() => {
+      Swal.fire({
+        title: 'Manuscript Received! 🎉',
+        html: `Thank you for submitting to <strong>Blue Ink House</strong>.<br/>Our editorial team will review and respond within <strong>7 working days</strong>.`,
+        icon: 'success',
+        background: '#16161f',
+        color: '#e8e4dc',
+        confirmButtonColor: '#1a6bff',
+        confirmButtonText: 'Amazing!',
+        iconColor: '#4d8fff',
+      });
+      e.target.reset();
+      document.getElementById('fileName').textContent = '';
+      btn.disabled = false;
+      btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Submit Manuscript`;
+    }, 2000);
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.why-card, .step-card, .pkg-card').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = `opacity 0.45s ${i * 0.07}s ease, transform 0.45s ${i * 0.07}s ease`;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
+

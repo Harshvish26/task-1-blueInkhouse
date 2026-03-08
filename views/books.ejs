@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Books | Blue Ink House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #0a0a0f;
+      --ink-light:  #111118;
+      --ink-mid:    #16161f;
+      --ink-card:   #13131a;
+      --blue:       #1a6bff;
+      --blue-light: #4d8fff;
+      --blue-glow:  rgba(26,107,255,0.22);
+      --gold:       #c9a84c;
+      --gold-light: #e8c97a;
+      --text:       #e8e4dc;
+      --text-muted: #7a7890;
+      --text-dim:   #4a4860;
+      --border:     rgba(255,255,255,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ink);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--ink); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 2px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 72px;
+      background: rgba(10,10,15,0.75);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      animation: slideDown 0.5s ease both;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--text); letter-spacing: -0.02em;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--blue), #0040cc);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 20px var(--blue-glow);
+    }
+    .logo-icon svg { width: 18px; height: 18px; color: white; }
+    .nav-logo .house { color: var(--blue-light); }
+    .nav-links { display: flex; align-items: center; gap: 40px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.875rem; font-weight: 500;
+      color: var(--text-muted); transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--blue-light); }
+    .nav-actions { display: flex; align-items: center; gap: 16px; }
+    .btn-ghost {
+      background: none; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500;
+      color: var(--text-muted); text-decoration: none; transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--text); }
+    .btn-primary {
+      background: var(--blue); color: white; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600;
+      padding: 10px 24px; border-radius: 100px; text-decoration: none;
+      transition: all 0.2s; box-shadow: 0 0 20px var(--blue-glow);
+    }
+    .btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+
+    /* ─── PAGE HERO ─── */
+    .page-hero {
+      padding: 140px 48px 60px;
+      text-align: center;
+      position: relative; overflow: hidden;
+      animation: fadeUp 0.5s 0.1s ease both;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 700px; height: 400px;
+      background: radial-gradient(ellipse at top, rgba(26,107,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .page-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(26,107,255,0.1);
+      border: 1px solid rgba(26,107,255,0.2);
+      color: var(--blue-light);
+      padding: 5px 14px; border-radius: 100px;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -0.03em; color: var(--text);
+      margin-bottom: 16px;
+    }
+    .page-title .accent { color: var(--blue-light); font-style: italic; }
+    .page-desc {
+      font-size: 1rem; color: var(--text-muted);
+      max-width: 500px; margin: 0 auto; line-height: 1.75;
+    }
+
+    /* ─── CONTROLS ─── */
+    .controls {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 48px 48px;
+      animation: fadeUp 0.5s 0.2s ease both;
+    }
+
+    .search-bar {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--ink-mid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px 6px 6px 20px;
+      margin-bottom: 24px;
+      transition: border-color 0.2s;
+    }
+    .search-bar:focus-within { border-color: rgba(26,107,255,0.4); }
+    .search-bar svg { width: 18px; height: 18px; color: var(--text-dim); flex-shrink: 0; }
+    .search-bar input {
+      flex: 1; background: none; border: none; outline: none;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      color: var(--text);
+    }
+    .search-bar input::placeholder { color: var(--text-dim); }
+    .search-btn {
+      background: var(--blue); color: white; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600;
+      padding: 11px 28px; border-radius: 12px;
+      transition: all 0.2s;
+    }
+    .search-btn:hover { background: var(--blue-light); }
+
+    .filter-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 8px 18px; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 500;
+      border: 1px solid var(--border);
+      background: transparent; color: var(--text-muted);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .pill:hover { border-color: rgba(26,107,255,0.3); color: var(--blue-light); background: rgba(26,107,255,0.05); }
+    .pill.active { background: var(--blue); border-color: var(--blue); color: white; box-shadow: 0 0 16px var(--blue-glow); }
+
+    .sort-select {
+      background: var(--ink-mid); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 16px;
+      color: var(--text-muted); font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; outline: none; cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .sort-select:focus { border-color: rgba(26,107,255,0.4); }
+    .sort-select option { background: var(--ink-mid); }
+
+    /* ─── RESULTS COUNT ─── */
+    .results-meta {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 48px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .results-count { font-size: 0.8rem; color: var(--text-dim); }
+    .results-count span { color: var(--blue-light); font-weight: 600; }
+
+    /* ─── BOOKS GRID ─── */
+    .books-section {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 48px 100px;
+      animation: fadeUp 0.5s 0.3s ease both;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 24px;
+    }
+
+    /* ─── BOOK CARD ─── */
+    .book-card {
+      background: var(--ink-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.35s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .book-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(26,107,255,0.3);
+      box-shadow: 0 28px 56px rgba(0,0,0,0.5), 0 0 0 1px rgba(26,107,255,0.1);
+    }
+
+    .book-badge {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      padding: 4px 12px; border-radius: 100px;
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .badge-bestseller { background: var(--gold); color: #1a1200; }
+    .badge-new { background: var(--blue); color: white; }
+    .badge-featured { background: rgba(139,92,246,0.9); color: white; }
+
+    .book-img-wrap {
+      position: relative; overflow: hidden;
+      aspect-ratio: 3/4;
+    }
+    .book-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .book-card:hover .book-img-wrap img { transform: scale(1.06); }
+
+    .book-img-placeholder {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #0d1f3c, #071224);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .book-img-placeholder::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(26,107,255,0.04) 10px, rgba(26,107,255,0.04) 11px);
+    }
+    .book-img-placeholder svg { width: 44px; height: 44px; color: var(--blue); opacity: 0.35; z-index: 1; }
+
+    /* Overlay on hover */
+    .book-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,15,0.85) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 20px;
+    }
+    .book-card:hover .book-overlay { opacity: 1; }
+    .overlay-btn {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--blue); color: white;
+      border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem; font-weight: 600;
+      padding: 9px 20px; border-radius: 100px;
+      transition: all 0.2s;
+      transform: translateY(8px); transition: all 0.3s;
+    }
+    .book-card:hover .overlay-btn { transform: translateY(0); }
+    .overlay-btn svg { width: 13px; height: 13px; }
+
+    .book-body { padding: 18px 18px 20px; }
+    .book-genre {
+      font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--blue-light); margin-bottom: 6px;
+    }
+    .book-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--text); line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .book-author { font-size: 0.78rem; color: var(--text-dim); margin-bottom: 14px; }
+
+    .book-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .book-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700; color: var(--text);
+    }
+    .book-meta { display: flex; align-items: center; gap: 6px; }
+    .star-row { display: flex; align-items: center; gap: 2px; }
+    .star-row svg { width: 11px; height: 11px; fill: var(--gold-light); color: var(--gold-light); }
+    .rating-num { font-size: 0.72rem; font-weight: 600; color: var(--gold-light); }
+
+    .buy-btn {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(26,107,255,0.15);
+      border: 1px solid rgba(26,107,255,0.25);
+      color: var(--blue-light); cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 8px;
+      transition: all 0.2s; text-decoration: none;
+    }
+    .buy-btn:hover { background: var(--blue); border-color: var(--blue); color: white; }
+    .buy-btn svg { width: 12px; height: 12px; }
+
+    /* ─── EMPTY STATE ─── */
+    .empty-state {
+      text-align: center; padding: 80px 20px;
+      grid-column: 1 / -1;
+    }
+    .empty-state svg { width: 56px; height: 56px; color: var(--text-dim); margin: 0 auto 16px; }
+    .empty-state p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .page-hero, .controls, .books-section, .results-meta { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">
+    <div class="logo-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    </div>
+    Blue Ink <span class="house">House</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/books" class="active">Books</a></li>
+    <li><a href="/publish">Publish</a></li>
+    <li><a href="/authors">Authors Corner</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="/login" class="btn-ghost">Log In</a>
+    <a href="/signup" class="btn-primary">Sign Up</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="page-tag">
+    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    Our Collection
+  </div>
+  <h1 class="page-title">
+    Discover <span class="accent">Stories</span><br/>That Move You
+  </h1>
+  <p class="page-desc">Explore handpicked titles by talented authors — from timeless Telugu literature to modern fiction, poetry, and more.</p>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="search-bar">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="text" id="searchInput" placeholder="Search books, authors, genres..." />
+    <button class="search-btn" onclick="filterBooks()">Search</button>
+  </div>
+
+  <div class="filter-row">
+    <div class="filter-pills" id="filterPills">
+      <button class="pill active" onclick="setFilter('all', this)">All Books</button>
+      <button class="pill" onclick="setFilter('romance', this)">Romance</button>
+      <button class="pill" onclick="setFilter('fiction', this)">Fiction</button>
+      <button class="pill" onclick="setFilter('poetry', this)">Poetry</button>
+      <button class="pill" onclick="setFilter('drama', this)">Drama</button>
+      <button class="pill" onclick="setFilter('self-growth', this)">Self Growth</button>
+    </div>
+    <select class="sort-select" id="sortSelect" onchange="filterBooks()">
+      <option value="default">Sort: Featured</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="rating">Top Rated</option>
+    </select>
+  </div>
+</div>
+
+<!-- RESULTS META -->
+<div class="results-meta">
+  <p class="results-count">Showing <span id="resultsCount">6</span> books</p>
+</div>
+
+<!-- BOOKS GRID -->
+<div class="books-section">
+  <div class="books-grid" id="booksGrid">
+
+    <!-- Card 1 -->
+    <div class="book-card" data-genre="romance" data-price="299" data-rating="4.9">
+      <div class="book-badge badge-new">New</div>
+      <div class="book-img-wrap">
+        <div class="book-img-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div class="book-overlay">
+          <button class="overlay-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Quick View
+          </button>
+        </div>
+      </div>
+      <div class="book-body">
+        <div class="book-genre">Romance</div>
+        <div class="book-title">Thane Naa Prema Ki Chirunama</div>
+        <div class="book-author">by Lowshik Teja</div>
+        <div class="book-footer">
+          <div>
+            <div class="book-price">₹299</div>
+            <div class="star-row" style="margin-top:4px">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span class="rating-num">4.9</span>
+            </div>
+          </div>
+          <a href="#" class="buy-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            Buy
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="book-card" data-genre="drama" data-price="249" data-rating="4.7">
+      <div class="book-badge badge-bestseller">Bestseller</div>
+      <div class="book-img-wrap">
+        <div class="book-img-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div class="book-overlay">
+          <button class="overlay-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Quick View
+          </button>
+        </div>
+      </div>
+      <div class="book-body">
+        <div class="book-genre">Drama</div>
+        <div class="book-title">Manasu Maitri</div>
+        <div class="book-author">by Blue Ink House</div>
+        <div class="book-footer">
+          <div>
+            <div class="book-price">₹249</div>
+            <div class="star-row" style="margin-top:4px">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="opacity:0.35"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span class="rating-num">4.7</span>
+            </div>
+          </div>
+          <a href="#" class="buy-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            Buy
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="book-card" data-genre="poetry" data-price="199" data-rating="4.8">
+      <div class="book-img-wrap">
+        <div class="book-img-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div class="book-overlay">
+          <button class="overlay-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Quick View
+          </button>
+        </div>
+      </div>
+      <div class="book-body">
+        <div class="book-genre">Poetry</div>
+        <div class="book-title">Niluvella Prema</div>
+        <div class="book-author">by Aarav Reddy</div>
+        <div class="book-footer">
+          <div>
+            <div class="book-price">₹199</div>
+            <div class="star-row" style="margin-top:4px">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span class="rating-num">4.8</span>
+            </div>
+          </div>
+          <a href="#" class="buy-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            Buy
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="book-card" data-genre="fiction" data-price="349" data-rating="4.6">
+      <div class="book-badge badge-featured">Featured</div>
+      <div class="book-img-wrap">
+        <div class="book-img-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div class="book-overlay">
+          <button class="overlay-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Quick View
+          </button>
+        </div>
+      </div>
+      <div class="book-body">
+        <div class="book-genre">Fiction</div>
+        <div class="book-title">Velugu Leka Pora</div>
+        <div class="book-author">by Sai Priya</div>
+        <div class="book-footer">
+          <div>
+            <div class="book-price">₹349</div>
+            <div class="star-row" style="margin-top:4px">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="opacity:0.35"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span class="rating-num">4.6</span>
+            </div>
+          </div>
+          <a href="#" class="buy-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            Buy
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="book-card" data-genre="self-growth" data-price="399" data-rating="4.9">
+      <div class="book-badge badge-bestseller">Bestseller</div>
+      <div class="book-img-wrap">
+        <div class="book-img-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div class="book-overlay">
+          <button class="overlay-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Quick View
+          </button>
+        </div>
+      </div>
+      <div class="book-body">
+        <div class="book-genre">Self Growth</div>
+        <div class="book-title">Jeevana Margam</div>
+        <div class="book-author">by Ravi Kumar</div>
+        <div class="book-footer">
+          <div>
+            <div class="book-price">₹399</div>
+            <div class="star-row" style="margin-top:4px">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span class="rating-num">4.9</span>
+            </div>
+          </div>
+          <a href="#" class="buy-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            Buy
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="book-card" data-genre="romance" data-price="279" data-rating="4.5">
+      <div class="book-img-wrap">
+        <div class="book-img-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div class="book-overlay">
+          <button class="overlay-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Quick View
+          </button>
+        </div>
+      </div>
+      <div class="book-body">
+        <div class="book-genre">Romance</div>
+        <div class="book-title">Premaaku Parichayam</div>
+        <div class="book-author">by Divya Sri</div>
+        <div class="book-footer">
+          <div>
+            <div class="book-price">₹279</div>
+            <div class="star-row" style="margin-top:4px">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="opacity:0.35"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span class="rating-num">4.5</span>
+            </div>
+          </div>
+          <a href="#" class="buy-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            Buy
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+<script>
+  let activeFilter = 'all';
+
+  function setFilter(genre, el) {
+    activeFilter = genre;
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    filterBooks();
+  }
+
+  function filterBooks() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const sort  = document.getElementById('sortSelect').value;
+    const cards = Array.from(document.querySelectorAll('.book-card'));
+
+    let visible = cards.filter(card => {
+      const genre  = card.dataset.genre;
+      const title  = card.querySelector('.book-title').textContent.toLowerCase();
+      const author = card.querySelector('.book-author').textContent.toLowerCase();
+      const matchGenre = activeFilter === 'all' || genre === activeFilter;
+      const matchQuery = !query || title.includes(query) || author.includes(query);
+      return matchGenre && matchQuery;
+    });
+
+    // Sort
+    if (sort === 'price-asc')  visible.sort((a,b) => +a.dataset.price - +b.dataset.price);
+    if (sort === 'price-desc') visible.sort((a,b) => +b.dataset.price - +a.dataset.price);
+    if (sort === 'rating')     visible.sort((a,b) => +b.dataset.rating - +a.dataset.rating);
+
+    const grid = document.getElementById('booksGrid');
+
+    // Hide all, show matched in sorted order
+    cards.forEach(c => { c.style.display = 'none'; c.style.order = ''; });
+
+    if (visible.length === 0) {
+      if (!document.getElementById('emptyState')) {
+        const empty = document.createElement('div');
+        empty.id = 'emptyState';
+        empty.className = 'empty-state';
+        empty.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><p>No books found. Try a different search or filter.</p>`;
+        grid.appendChild(empty);
+      }
+    } else {
+      const es = document.getElementById('emptyState');
+      if (es) es.remove();
+      visible.forEach((c, i) => { c.style.display = ''; c.style.order = i; });
+    }
+
+    document.getElementById('resultsCount').textContent = visible.length;
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.book-card').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = `opacity 0.45s ${i * 0.07}s ease, transform 0.45s ${i * 0.07}s ease`;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
+
+

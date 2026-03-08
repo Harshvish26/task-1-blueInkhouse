@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue Ink House – Stories That Write Destiny</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0a0a0f;
+      --ink-light: #111118;
+      --ink-mid: #16161f;
+      --blue: #1a6bff;
+      --blue-light: #4d8fff;
+      --blue-glow: rgba(26, 107, 255, 0.25);
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f5f0e8;
+      --text: #e8e4dc;
+      --text-muted: #7a7890;
+      --text-dim: #4a4860;
+      --border: rgba(255,255,255,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ink);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--ink); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 2px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      height: 72px;
+      background: rgba(10, 10, 15, 0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      animation: slideDown 0.6s ease both;
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--blue), #0040cc);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 20px var(--blue-glow);
+    }
+    .nav-logo .logo-icon svg { width: 18px; height: 18px; color: white; }
+    .nav-logo span.house { color: var(--blue-light); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 40px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.875rem; font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions { display: flex; align-items: center; gap: 16px; }
+    .btn-ghost {
+      background: none; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem; font-weight: 500;
+      color: var(--text-muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--text); }
+    .btn-primary {
+      background: var(--blue);
+      color: white; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; font-weight: 600;
+      padding: 10px 24px; border-radius: 100px;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 0 20px var(--blue-glow);
+    }
+    .btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26,107,255,0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 60%),
+        var(--ink);
+    }
+
+    /* Ink blot decorations */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: 15%; left: 5%;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(26,107,255,0.06) 0%, transparent 70%);
+      filter: blur(40px);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      bottom: 20%; right: 5%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%);
+      filter: blur(60px);
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(26,107,255,0.1);
+      border: 1px solid rgba(26,107,255,0.25);
+      color: var(--blue-light);
+      padding: 6px 16px; border-radius: 100px;
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 28px;
+      position: relative; z-index: 1;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-badge svg { width: 12px; height: 12px; }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 12px;
+      position: relative; z-index: 1;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .hero-title .accent {
+      color: var(--blue-light);
+      font-style: italic;
+    }
+    .hero-title .gold { color: var(--gold-light); }
+
+    .hero-subtitle {
+      font-size: 1.05rem; font-weight: 300;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 40px;
+      position: relative; z-index: 1;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .hero-actions {
+      display: flex; align-items: center; gap: 16px;
+      flex-wrap: wrap; justify-content: center;
+      position: relative; z-index: 1;
+      animation: fadeUp 0.6s 0.5s ease both;
+    }
+
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue);
+      color: white; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 600;
+      padding: 14px 32px; border-radius: 100px;
+      text-decoration: none;
+      transition: all 0.25s;
+      box-shadow: 0 0 40px var(--blue-glow);
+    }
+    .btn-cta:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 0 60px rgba(26,107,255,0.4); }
+    .btn-cta svg { width: 16px; height: 16px; }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent;
+      color: var(--text); border: 1px solid var(--border);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 500;
+      padding: 14px 32px; border-radius: 100px;
+      text-decoration: none;
+      transition: all 0.25s;
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); }
+
+    /* ─── FEATURED BOOK ─── */
+    .featured-wrap {
+      position: relative; z-index: 1;
+      margin-top: 72px;
+      width: 100%; max-width: 680px;
+      animation: fadeUp 0.6s 0.6s ease both;
+    }
+
+    .featured-card {
+      background: var(--ink-mid);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      display: flex; align-items: center; gap: 24px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03);
+      position: relative; overflow: hidden;
+    }
+    .featured-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(26,107,255,0.5), transparent);
+    }
+
+    .book-cover {
+      width: 110px; height: 160px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 8px 8px 24px rgba(0,0,0,0.5);
+    }
+    .book-cover-placeholder {
+      width: 110px; height: 160px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #1a2a4a 0%, #0d1829 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 8px;
+      box-shadow: 8px 8px 24px rgba(0,0,0,0.5);
+      border: 1px solid rgba(26,107,255,0.2);
+    }
+    .book-cover-placeholder svg { width: 32px; height: 32px; color: var(--blue-light); opacity: 0.6; }
+    .book-cover-placeholder span { font-size: 0.6rem; color: var(--text-dim); text-align: center; padding: 0 8px; }
+
+    .featured-info { flex: 1; text-align: left; }
+    .featured-label {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--blue-light);
+      margin-bottom: 8px;
+    }
+    .featured-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .featured-desc {
+      font-size: 0.8rem; color: var(--text-muted);
+      line-height: 1.6; margin-bottom: 16px;
+    }
+    .btn-buy {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--blue);
+      color: white; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; font-weight: 600;
+      padding: 10px 20px; border-radius: 100px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-buy:hover { background: var(--blue-light); }
+
+    /* ─── STATS ─── */
+    .stats-section {
+      padding: 80px 48px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--ink-light);
+      overflow: hidden;
+    }
+
+    .stat-item {
+      flex: 1; text-align: center;
+      padding: 32px 24px;
+      position: relative;
+    }
+    .stat-item + .stat-item::before {
+      content: '';
+      position: absolute; left: 0; top: 20%; bottom: 20%;
+      width: 1px;
+      background: var(--border);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--blue-light);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-num.gold { color: var(--gold-light); }
+    .stat-label {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* ─── LATEST RELEASES ─── */
+    .section {
+      padding: 100px 48px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-header { margin-bottom: 56px; }
+    .section-tag {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--blue-light);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .section-subtitle {
+      font-size: 0.9rem; color: var(--text-muted);
+      max-width: 480px; line-height: 1.7;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 28px;
+    }
+
+    .book-card {
+      background: var(--ink-mid);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.35s ease;
+      cursor: pointer;
+    }
+    .book-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(26,107,255,0.3);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.4), 0 0 0 1px rgba(26,107,255,0.1);
+    }
+
+    .book-card-img {
+      width: 100%; aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+    }
+    .book-card-img-placeholder {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #0d1f3c, #071224);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .book-card-img-placeholder::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(26,107,255,0.03) 10px,
+        rgba(26,107,255,0.03) 11px
+      );
+    }
+    .book-card-img-placeholder svg { width: 40px; height: 40px; color: var(--blue); opacity: 0.4; z-index: 1; }
+
+    .book-card-body { padding: 20px; }
+    .book-genre {
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--blue-light);
+      margin-bottom: 8px;
+    }
+    .book-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .book-author {
+      font-size: 0.78rem; color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+    .book-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .book-price {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--text);
+    }
+    .book-rating {
+      display: flex; align-items: center; gap: 4px;
+      font-size: 0.75rem; font-weight: 600;
+      color: var(--gold-light);
+    }
+    .book-rating svg { width: 12px; height: 12px; fill: var(--gold-light); }
+
+    /* ─── WHY CHOOSE ─── */
+    .why-section {
+      padding: 100px 48px;
+      background: var(--ink-light);
+    }
+    .why-inner {
+      max-width: 1280px; margin: 0 auto;
+    }
+    .why-header { text-align: center; margin-bottom: 72px; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--ink-mid);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      transition: all 0.3s;
+    }
+    .feature-card:hover {
+      border-color: rgba(26,107,255,0.25);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+    }
+    .feature-icon {
+      width: 52px; height: 52px;
+      background: rgba(26,107,255,0.1);
+      border: 1px solid rgba(26,107,255,0.15);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+      transition: all 0.3s;
+    }
+    .feature-card:hover .feature-icon {
+      background: var(--blue);
+      border-color: var(--blue);
+      box-shadow: 0 0 24px var(--blue-glow);
+    }
+    .feature-icon svg { width: 22px; height: 22px; color: var(--blue-light); transition: color 0.3s; }
+    .feature-card:hover .feature-icon svg { color: white; }
+    .feature-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .feature-text {
+      font-size: 0.85rem; color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ─── NEWSLETTER ─── */
+    .newsletter-section {
+      padding: 80px 48px;
+    }
+    .newsletter-inner {
+      max-width: 680px; margin: 0 auto; text-align: center;
+    }
+    .newsletter-box {
+      background: var(--ink-mid);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 56px 48px;
+      position: relative; overflow: hidden;
+    }
+    .newsletter-box::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue), var(--gold), transparent);
+    }
+    .newsletter-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--text); margin-bottom: 12px;
+    }
+    .newsletter-text {
+      font-size: 0.9rem; color: var(--text-muted);
+      line-height: 1.7; margin-bottom: 32px;
+    }
+    .newsletter-form {
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+    }
+    .newsletter-input {
+      flex: 1; min-width: 240px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 12px 24px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .newsletter-input:focus { border-color: var(--blue); }
+    .newsletter-input::placeholder { color: var(--text-dim); }
+    .btn-subscribe {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue);
+      color: white; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem; font-weight: 600;
+      padding: 12px 28px; border-radius: 100px;
+      transition: all 0.2s;
+      box-shadow: 0 0 24px var(--blue-glow);
+    }
+    .btn-subscribe:hover { background: var(--blue-light); transform: translateY(-1px); }
+    .btn-subscribe svg { width: 14px; height: 14px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink-light);
+      border-top: 1px solid var(--border);
+      padding: 64px 48px 32px;
+    }
+    .footer-grid {
+      max-width: 1280px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 64px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .footer-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .footer-brand .footer-logo .logo-icon {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--blue), #0040cc);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .footer-brand .footer-logo .logo-icon svg { width: 16px; height: 16px; color: white; }
+    .footer-brand .footer-logo span.house { color: var(--blue-light); }
+    .footer-desc {
+      font-size: 0.85rem; color: var(--text-dim);
+      line-height: 1.7; max-width: 280px;
+      margin-bottom: 24px;
+    }
+    .social-links { display: flex; gap: 12px; }
+    .social-link {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s; cursor: pointer; text-decoration: none;
+    }
+    .social-link:hover { background: var(--blue); border-color: var(--blue); }
+    .social-link svg { width: 16px; height: 16px; color: var(--text-muted); transition: color 0.2s; }
+    .social-link:hover svg { color: white; }
+
+    .footer-col h4 {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text); margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 12px; }
+    .footer-col ul li a {
+      text-decoration: none;
+      font-size: 0.85rem; color: var(--text-dim);
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--blue-light); }
+
+    .footer-bottom {
+      max-width: 1280px; margin: 0 auto;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-bottom p {
+      font-size: 0.8rem; color: var(--text-dim);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-wrap {
+      padding: 64px 0;
+      background: var(--ink);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .marquee-label {
+      text-align: center;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 32px;
+    }
+    .marquee-track-wrap { position: relative; }
+    .marquee-track-wrap::before, .marquee-track-wrap::after {
+      content: ''; position: absolute;
+      top: 0; bottom: 0; width: 120px; z-index: 2;
+      pointer-events: none;
+    }
+    .marquee-track-wrap::before { left: 0; background: linear-gradient(to right, var(--ink), transparent); }
+    .marquee-track-wrap::after { right: 0; background: linear-gradient(to left, var(--ink), transparent); }
+    .marquee-inner {
+      display: flex; gap: 48px; align-items: center;
+      animation: marquee 28s linear infinite;
+      width: max-content;
+    }
+    .marquee-inner:hover { animation-play-state: paused; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .brand-logo {
+      height: 28px; width: auto;
+      filter: grayscale(1) brightness(0.4);
+      opacity: 0.7;
+      transition: all 0.3s;
+    }
+    .brand-logo:hover { filter: none; opacity: 1; transform: scale(1.1); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .section, .why-section, .newsletter-section, footer { padding-left: 20px; padding-right: 20px; }
+      .stats-section { padding: 48px 20px; flex-wrap: wrap; }
+      .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+      .featured-card { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">
+    <div class="logo-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    </div>
+    Blue Ink <span class="house">House</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/books">Books</a></li>
+    <li><a href="/publish">Publish</a></li>
+    <li><a href="/authors">Authors Corner</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="/login" class="btn-ghost">Log In</a>
+    <a href="/register" class="btn-primary">Sign Up</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-badge">
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+    AI-Powered Publishing Platform
+  </div>
+
+  <h1 class="hero-title">
+    Stories That<br/>
+    <span class="accent">Write Destiny.</span>
+  </h1>
+
+  <p class="hero-subtitle">
+    We turn stories into legacies. From manuscript to global bookshelf, we provide world-class design, distribution, and marketing with AI-powered publishing your book deserves.
+  </p>
+
+  <div class="hero-actions">
+    <a href="/register" class="btn-cta">
+      Start Your Publishing Journey
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+    <a href="/books" class="btn-outline">Browse Our Books</a>
+  </div>
+
+  <!-- Featured Book Card -->
+  <div class="featured-wrap">
+    <div class="featured-card">
+      <div class="book-cover-placeholder">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Book Cover</span>
+      </div>
+      <div class="featured-info">
+        <div class="featured-label">✦ New Release</div>
+        <div class="featured-title">Thane Naa Prema Ki Chirunama</div>
+        <div class="featured-desc">A journey of love, friendship, and four unforgettable years of life. A masterpiece of modern Telugu literature.</div>
+        <a href="/books/thane-naa-prema-ki-chirunama" class="btn-buy">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          Buy Now — ₹299
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Commitment to Quality</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Transparent Process</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num gold">98%</div>
+    <div class="stat-label">Reader Satisfaction</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">15</div>
+    <div class="stat-label">Global Partners</div>
+  </div>
+</div>
+
+
+
+<!-- LATEST RELEASES -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-tag">Latest Releases</div>
+    <h2 class="section-title">Must-Read Titles</h2>
+    <p class="section-subtitle">Must-read titles curated by our editorial experts for this season.</p>
+  </div>
+
+  <div class="books-grid">
+    <!-- Book 1 -->
+    <div class="book-card">
+      <div class="book-card-img-placeholder">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <div class="book-card-body">
+        <div class="book-genre">Romance</div>
+        <div class="book-name">Thane Naa Prema Ki Chirunama</div>
+        <div class="book-author">by Lowshik Teja</div>
+        <div class="book-footer">
+          <div class="book-price">₹299</div>
+          <div class="book-rating">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            4.9
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Book 2 -->
+    <div class="book-card">
+      <div class="book-card-img-placeholder">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <div class="book-card-body">
+        <div class="book-genre">Drama</div>
+        <div class="book-name">Manasu Maitri</div>
+        <div class="book-author">by Blue Ink House</div>
+        <div class="book-footer">
+          <div class="book-price">₹249</div>
+          <div class="book-rating">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            4.7
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Book 3 -->
+    <div class="book-card">
+      <div class="book-card-img-placeholder">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <div class="book-card-body">
+        <div class="book-genre">Poetry</div>
+        <div class="book-name">Niluvella Prema</div>
+        <div class="book-author">by Aarav Reddy</div>
+        <div class="book-footer">
+          <div class="book-price">₹199</div>
+          <div class="book-rating">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            4.8
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Book 4 -->
+    <div class="book-card">
+      <div class="book-card-img-placeholder">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <div class="book-card-body">
+        <div class="book-genre">Fiction</div>
+        <div class="book-name">Velugu Leka Pora</div>
+        <div class="book-author">by Sai Priya</div>
+        <div class="book-footer">
+          <div class="book-price">₹349</div>
+          <div class="book-rating">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            4.6
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY CHOOSE -->
+<div class="why-section">
+  <div class="why-inner">
+    <div class="why-header">
+      <div class="section-tag">Why Choose Us</div>
+      <h2 class="section-title">Why Publish With <span style="color:var(--blue-light)">Blue Ink House?</span></h2>
+      <p class="section-subtitle" style="margin: 0 auto; text-align: center;">We combine the personal touch of a boutique press with the power of a global publisher to give your book the best chance of success.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        </div>
+        <div class="feature-title">Global Distribution</div>
+        <div class="feature-text">Your book will be available in major bookstores and online retailers worldwide, including Amazon, Barnes & Noble, and more.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="feature-title">Professional Design</div>
+        <div class="feature-text">Our award-winning designers create stunning covers and interiors that capture your story's essence and stand out on the shelf.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="feature-title">Strategic Marketing</div>
+        <div class="feature-text">We don't just publish; we promote. We build comprehensive marketing campaigns to ensure your book reaches your target audience.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div class="feature-title">Quality Assurance</div>
+        <div class="feature-text">Every manuscript undergoes rigorous editing and quality checks to meet the highest industry standards before publication.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter-section">
+  <div class="newsletter-inner">
+    <div class="newsletter-box">
+      <h2 class="newsletter-title">Stay in the Loop</h2>
+      <p class="newsletter-text">Join our community of book lovers. Get exclusive updates on new releases, author events, and early bird discounts.</p>
+      <div class="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="Enter your email address" />
+        <button class="btn-subscribe">
+          Subscribe
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        Blue Ink <span class="house">House</span>
+      </a>
+      <p class="footer-desc">Empowering authors to share their voice with the world. We combine traditional publishing values with modern digital strategies.</p>
+      <div class="social-links">
+        <a class="social-link" href="#">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+        <a class="social-link" href="#">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+        </a>
+        <a class="social-link" href="#">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a class="social-link" href="#">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">New Releases</a></li>
+        <li><a href="#">Author Corner</a></li>
+        <li><a href="#">Publish With Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Return & Refund</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Blue Ink House. All rights reserved.</p>
+    <p>Made with ❤️ for storytellers everywhere.</p>
+  </div>
+</footer>
+
+<script>
+
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-card, .book-card, .stat-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
+
+

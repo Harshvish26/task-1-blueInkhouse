@@ -1,0 +1,573 @@
+<nav
+  class="bg-[var(--nav-bg)] backdrop-blur-xl border-b border-[var(--border-color)] sticky top-0 z-50 px-6 py-3.5 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-[1fr_auto_1fr] items-center">
+    <div class="flex justify-start items-center">
+      <a href="/dashboard"
+        class="text-xl font-bold text-[var(--text-main)] tracking-tight whitespace-nowrap flex items-center gap-2">
+        <div
+          class="w-8 h-8 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-purple-500/20">
+          <i data-lucide="hexagon" class="w-4 h-4 text-white fill-white/20"></i>
+        </div>
+        ACIE <span class="gradient-text">Engine</span>
+      </a>
+    </div>
+
+    <div class="hidden lg:flex justify-center items-center gap-1">
+      <a href="/dashboard"
+        class="nav-link text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition px-4 py-2 rounded-lg hover:bg-[var(--bg-muted)] flex items-center gap-2">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
+      </a>
+      <a href="/quizzes"
+        class="nav-link text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition px-4 py-2 rounded-lg hover:bg-[var(--bg-muted)] flex items-center gap-2">
+        <i data-lucide="brain" class="w-4 h-4"></i> Quizzes
+      </a>
+      <a href="/assignments"
+        class="nav-link text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition px-4 py-2 rounded-lg hover:bg-[var(--bg-muted)] flex items-center gap-2">
+        <i data-lucide="book-open" class="w-4 h-4"></i> Assignments
+      </a>
+      <a href="/report"
+        class="nav-link text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition px-4 py-2 rounded-lg hover:bg-[var(--bg-muted)] flex items-center gap-2">
+        <i data-lucide="file-bar-chart" class="w-4 h-4"></i> Report
+      </a>
+      <a href="/analysis"
+        class="nav-link text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition px-4 py-2 rounded-lg hover:bg-[var(--bg-muted)] flex items-center gap-2">
+        <i data-lucide="scan-search" class="w-4 h-4"></i> Analysis
+      </a>
+      <a href="/interviewdecx"
+        class="nav-link text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition px-4 py-2 rounded-lg hover:bg-[var(--bg-muted)] flex items-center gap-2">
+        <i data-lucide="user-check" class="w-4 h-4"></i> InterviewDecx
+      </a>
+
+
+    </div>
+
+    <div class="flex justify-end items-center gap-3 lg:gap-4">
+      <!-- Rank + Badge -->
+      <div class="relative flex items-center gap-1.5">
+        <div id="navRankBox"
+          class="px-3 py-1.5 rounded-lg border flex items-center gap-2 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border-indigo-500/20 cursor-default">
+          <span id="navBadgeIcon" class="text-lg leading-none">🐘</span>
+          <div class="flex flex-col items-start" style="gap:2px">
+            <span class="rank-label text-[10px]" id="navBadgeLabel" style="color: #94a3b8">Elephant</span>
+            <span class="rank-number text-sm text-[var(--text-main)]" id="navRank">#--</span>
+          </div>
+        </div>
+        <!-- Info button -->
+        <div class="relative group">
+          <button
+            class="w-5 h-5 rounded-full bg-[var(--bg-muted)] border border-[var(--border-color)] flex items-center justify-center hover:bg-[var(--card-bg-strong)] transition">
+            <i data-lucide="info" class="w-3 h-3 text-[var(--text-muted)] group-hover:text-[var(--text-main)]"></i>
+          </button>
+          <!-- Tooltip -->
+          <div
+            class="absolute right-0 top-full mt-2 w-56 bg-[var(--bg-color)] border border-[var(--border-color)] rounded-xl p-3.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-[60] shadow-2xl shadow-black/20">
+            <p class="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-widest mb-2.5">
+              Badge Levels
+            </p>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2.5 p-2 rounded-lg bg-red-500/10 border border-red-500/30">
+                <span class="text-lg">👑</span>
+                <div>
+                  <span class="rank-label text-[11px] rank-lord text-red-500">Lord</span>
+                  <span class="block text-[10px] text-[var(--text-muted)] mt-0.5">Rank #1 only</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5 p-2 rounded-lg bg-amber-500/10 border border-amber-500/30">
+                <span class="text-lg">🐉</span>
+                <div>
+                  <span class="rank-label text-[11px] text-amber-500">Dragon</span>
+                  <span class="block text-[10px] text-[var(--text-muted)] mt-0.5">Rank 2 – 100</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5 p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/30">
+                <span class="text-lg">⚔️</span>
+                <div>
+                  <span class="rank-label text-[11px] text-indigo-400">Knight</span>
+                  <span class="block text-[10px] text-[var(--text-muted)] mt-0.5">Rank 101 – 300</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5 p-2 rounded-lg bg-slate-500/10 border border-slate-500/30">
+                <span class="text-lg">🐘</span>
+                <div>
+                  <span class="rank-label text-[11px] text-slate-400">Elephant</span>
+                  <span class="block text-[10px] text-[var(--text-muted)] mt-0.5">Rank 301+</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-[10px] text-[var(--text-muted)] mt-3 leading-relaxed">
+              Complete quizzes to improve your rank and climb the tiers!
+            </p>
+            <!-- Arrow -->
+            <div
+              class="absolute -top-1.5 right-3 w-3 h-3 bg-[var(--bg-color)] border-l border-t border-[var(--border-color)] rotate-45">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-4 border-l pl-4 border-[var(--border-color)]">
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" id="themeToggleBtn"
+          class="w-9 h-9 rounded-xl bg-[var(--bg-muted)] border border-[var(--border-color)] flex items-center justify-center hover:bg-[var(--card-bg-strong)] transition-all group/theme"
+          title="Toggle theme">
+          <i data-lucide="sun" id="themeIconSun" class="w-4 h-4 text-amber-400 hidden"></i>
+          <i data-lucide="moon" id="themeIconMoon" class="w-4 h-4 text-indigo-400 hidden"></i>
+          <i data-lucide="orbit" id="themeIconSpace" class="w-4 h-4 text-purple-400 hidden"></i>
+        </button>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-4 border-l pl-4 border-[var(--border-color)]">
+        <div class="relative group/avatar">
+          <!-- Glowing Aura -->
+          <div
+            class="absolute -inset-0.5 bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 rounded-full blur-[3px] opacity-40 group-hover/avatar:opacity-100 transition duration-500">
+          </div>
+
+          <!-- Outer Border Container -->
+          <div class="relative w-10 h-10 rounded-full bg-[var(--bg-color)] p-[2px] overflow-hidden">
+            <!-- Inner Avatar Box -->
+            <div
+              class="w-full h-full rounded-full overflow-hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center relative">
+              <img id="navProfileImg" src="" alt="Profile"
+                class="hidden w-full h-full object-cover transition-transform duration-500 group-hover/avatar:scale-110" />
+              <div id="navProfilePlaceholder"
+                class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-600/20 to-purple-600/20">
+                <i data-lucide="user" class="w-5 h-5 text-indigo-400"></i>
+              </div>
+              <!-- Glossy Overlay -->
+              <div
+                class="absolute inset-0 bg-gradient-to-tr from-white/10 to-transparent opacity-50 pointer-events-none">
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Indicator -->
+          <div
+            class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-[var(--bg-color)] rounded-full shadow-[0_0_10px_rgba(16,185,129,0.5)]">
+          </div>
+        </div>
+
+        <div class="flex flex-col">
+          <span class="text-sm font-bold text-[var(--text-main)] leading-none mb-1" id="navUserName">User</span>
+          <div class="flex items-center gap-1.5 opacity-60">
+            <div class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></div>
+            <span class="text-[10px] font-black uppercase tracking-widest text-indigo-400">Online</span>
+          </div>
+        </div>
+
+        <button onclick="logout()"
+          class="bg-[var(--bg-muted)] text-[var(--text-muted)] p-2 rounded-xl hover:bg-red-500/10 hover:text-red-400 transition-all border border-[var(--border-color)] hover:border-red-500/20 group/logout"
+          title="Logout">
+          <i data-lucide="log-out" class="w-4 h-4 group-hover/logout:rotate-12 transition-transform"></i>
+        </button>
+      </div>
+
+      <button onclick="toggleMobileMenu()"
+        class="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 focus:outline-none">
+        <span id="bar1"
+          class="w-5 h-0.5 bg-[var(--text-muted)] transition-all duration-300 transform origin-center"></span>
+        <span id="bar2" class="w-5 h-0.5 bg-[var(--text-muted)] transition-all duration-300"></span>
+        <span id="bar3"
+          class="w-5 h-0.5 bg-[var(--text-muted)] transition-all duration-300 transform origin-center"></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobileMenu"
+    class="hidden lg:hidden mt-4 p-4 bg-[var(--nav-bg)] backdrop-blur-xl rounded-2xl border border-[var(--border-color)] space-y-1 transition-colors duration-300">
+    <a href="/dashboard"
+      class="flex items-center gap-3 text-sm font-medium text-[var(--text-muted)] px-4 py-3 rounded-xl hover:bg-[var(--bg-muted)] hover:text-[var(--text-main)] transition">
+      <i data-lucide="layout-dashboard" class="w-4 h-4 text-indigo-400"></i>
+      Dashboard
+    </a>
+    <a href="/quizzes"
+      class="flex items-center gap-3 text-sm font-medium text-[var(--text-muted)] px-4 py-3 rounded-xl hover:bg-[var(--bg-muted)] hover:text-[var(--text-main)] transition">
+      <i data-lucide="brain" class="w-4 h-4 text-indigo-400"></i> Quizzes
+    </a>
+    <a href="/assignments"
+      class="flex items-center gap-3 text-sm font-medium text-[var(--text-muted)] px-4 py-3 rounded-xl hover:bg-[var(--bg-muted)] hover:text-[var(--text-main)] transition">
+      <i data-lucide="book-open" class="w-4 h-4 text-indigo-400"></i>
+      Assignments
+    </a>
+    <a href="/report"
+      class="flex items-center gap-3 text-sm font-medium text-[var(--text-muted)] px-4 py-3 rounded-xl hover:bg-[var(--bg-muted)] hover:text-[var(--text-main)] transition">
+      <i data-lucide="file-bar-chart" class="w-4 h-4 text-indigo-400"></i>
+      Report
+    </a>
+    <a href="/analysis"
+      class="flex items-center gap-3 text-sm font-medium text-[var(--text-muted)] px-4 py-3 rounded-xl hover:bg-[var(--bg-muted)] hover:text-[var(--text-main)] transition">
+      <i data-lucide="scan-search" class="w-4 h-4 text-indigo-400"></i> Analysis
+    </a>
+    <a href="/interviewdecx"
+      class="flex items-center gap-3 text-sm font-medium text-[var(--text-muted)] px-4 py-3 rounded-xl hover:bg-[var(--bg-muted)] hover:text-[var(--text-main)] transition">
+      <i data-lucide="user-check" class="w-4 h-4 text-indigo-400"></i> InterviewDecx
+    </a>
+
+
+
+    <!-- Mobile Theme Toggle -->
+    <div class="flex items-center justify-between px-4 pt-3 border-t border-[var(--border-color)]">
+      <button onclick="toggleTheme()"
+        class="flex items-center gap-3 text-sm font-medium text-slate-300 px-4 py-2 rounded-xl hover:bg-white/5 hover:text-white transition w-full">
+        <i data-lucide="sun" id="mobileThemeIconSun" class="w-4 h-4 text-amber-400 hidden"></i>
+        <i data-lucide="moon" id="mobileThemeIconMoon" class="w-4 h-4 text-indigo-400 hidden"></i>
+        <i data-lucide="orbit" id="mobileThemeIconSpace" class="w-4 h-4 text-purple-400 hidden"></i>
+        <span id="mobileThemeLabel">Dark Mode</span>
+      </button>
+    </div>
+
+    <div class="flex items-center justify-between px-4 pt-3 border-t border-[var(--border-color)]">
+      <div class="flex items-center gap-4">
+        <div class="relative">
+          <div
+            class="absolute -inset-1 bg-gradient-to-tr from-indigo-500 to-purple-500 rounded-full blur-[2px] opacity-30">
+          </div>
+          <div class="relative w-12 h-12 rounded-full bg-[var(--bg-color)] p-[2px] overflow-hidden">
+            <div
+              class="w-full h-full rounded-full overflow-hidden bg-slate-900 flex items-center justify-center relative">
+              <img id="navMobileProfileImg" src="" alt="Profile" class="hidden w-full h-full object-cover" />
+              <div id="navMobileProfilePlaceholder"
+                class="w-full h-full flex items-center justify-center bg-indigo-500/10">
+                <i data-lucide="user" class="w-6 h-6 text-indigo-400"></i>
+              </div>
+            </div>
+          </div>
+          <div
+            class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-900 rounded-full shadow-lg">
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-base font-black text-[var(--text-main)]" id="navMobileUserName">User</span>
+          <span class="text-xs font-black tracking-wide" id="navMobileBadge" style="color: #ef4444">👑 Lord · #1</span>
+        </div>
+      </div>
+      <button onclick="logout()"
+        class="w-10 h-10 bg-red-500/10 text-red-400 rounded-xl flex items-center justify-center border border-red-500/20 transition hover:bg-red-500/20">
+        <i data-lucide="log-out" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Floating Playground Button -->
+<div class="fixed right-0 top-1/2 -translate-y-1/2 z-[100] hidden lg:block">
+  <a href="/editor" class="group relative flex items-center">
+    <!-- Glow Effect -->
+    <div
+      class="absolute inset-0 bg-indigo-500 blur-xl opacity-20 group-hover:opacity-40 transition-opacity duration-500">
+    </div>
+
+    <!-- Button Body -->
+    <div
+      class="relative bg-[var(--nav-bg)] backdrop-blur-xl border-y border-l border-[var(--border-color)] rounded-l-2xl py-6 px-4 flex flex-col items-center gap-3 shadow-2xl hover:bg-[var(--card-bg-strong)] transition-all duration-300 border-r-0 transform translate-x-1 group-hover:translate-x-0">
+      <div
+        class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg transform group-hover:rotate-12 transition-transform duration-500">
+        <i data-lucide="code-2" class="w-5 h-5 text-white"></i>
+      </div>
+      <div
+        class="[writing-mode:vertical-lr] rotate-180 text-[10px] font-black uppercase tracking-[0.3em] text-[var(--text-muted)] group-hover:text-[var(--text-main)] transition-colors">
+        Playground
+      </div>
+    </div>
+  </a>
+</div>
+
+<!-- Mobile FAB for Playground -->
+<div class="fixed bottom-24 right-6 z-[100] lg:hidden">
+  <a href="/editor"
+    class="flex w-14 h-14 bg-indigo-600 rounded-full items-center justify-center shadow-2xl shadow-indigo-500/40 border border-white/20 active:scale-90 transition-transform">
+    <i data-lucide="code-2" class="w-6 h-6 text-white"></i>
+  </a>
+</div>
+
+<script>
+  // Badge tier system
+  function getRankBadge(rank) {
+    if (rank === 1) {
+      return {
+        icon: "👑",
+        label: "Lord",
+        color: "#ef4444",
+        gradient: "from-rose-500/20 to-red-600/20",
+        border: "border-rose-500/40",
+        glow: "shadow-rose-500/30",
+      };
+    } else if (rank <= 100) {
+      return {
+        icon: "🐉",
+        label: "Dragon",
+        color: "#f59e0b",
+        gradient: "from-amber-500/15 to-orange-500/15",
+        border: "border-amber-500/30",
+        glow: "shadow-amber-500/20",
+      };
+    } else if (rank <= 300) {
+      return {
+        icon: "⚔️",
+        label: "Knight",
+        color: "#818cf8",
+        gradient: "from-indigo-500/15 to-purple-500/15",
+        border: "border-indigo-500/30",
+        glow: "shadow-indigo-500/20",
+      };
+    } else {
+      return {
+        icon: "🐘",
+        label: "Elephant",
+        color: "#94a3b8",
+        gradient: "from-slate-500/15 to-slate-400/15",
+        border: "border-slate-500/30",
+        glow: "shadow-slate-500/20",
+      };
+    }
+  }
+
+  function applyBadge(rank) {
+    const badge = getRankBadge(rank);
+    const box = document.getElementById("navRankBox");
+    const icon = document.getElementById("navBadgeIcon");
+    const label = document.getElementById("navBadgeLabel");
+    const rankEl = document.getElementById("navRank");
+    const mobileBadge = document.getElementById("navMobileBadge");
+
+    if (icon) icon.textContent = badge.icon;
+
+    if (label) {
+      label.textContent = badge.label;
+      label.style.color = badge.color;
+      // Apply/remove the Lord glow class
+      if (rank === 1) label.classList.add("rank-lord");
+      else label.classList.remove("rank-lord");
+    }
+
+    // Rank number stays white always — colored bg handles the tier indication
+    if (rankEl) {
+      rankEl.textContent = "#" + rank;
+      rankEl.style.color = "";
+      // Make rank 1 bigger and glowing
+      if (rank === 1) {
+        rankEl.style.fontSize = "1rem";
+        rankEl.style.textShadow = "0 0 10px rgba(239,68,68,0.5)";
+      } else {
+        rankEl.style.fontSize = "";
+        rankEl.style.textShadow = "";
+      }
+    }
+
+    // Update nav rank box styling
+    if (box) {
+      box.className = `px-3 py-2 rounded-xl border flex items-center gap-2 bg-gradient-to-r ${badge.gradient} ${badge.border} cursor-default shadow-lg ${badge.glow} transition-all duration-500`;
+    }
+
+    // Mobile badge
+    if (mobileBadge) {
+      mobileBadge.textContent = `${badge.icon} ${badge.label} · #${rank}`;
+      mobileBadge.style.color = badge.color;
+      if (rank === 1) mobileBadge.classList.add("rank-lord");
+      else mobileBadge.classList.remove("rank-lord");
+    }
+  }
+
+  function toggleMobileMenu() {
+    const menu = document.getElementById("mobileMenu");
+    const bar1 = document.getElementById("bar1");
+    const bar2 = document.getElementById("bar2");
+    const bar3 = document.getElementById("bar3");
+
+    menu.classList.toggle("hidden");
+
+    if (!menu.classList.contains("hidden")) {
+      bar1.style.transform = "translateY(8px) rotate(45deg)";
+      bar2.style.opacity = "0";
+      bar3.style.transform = "translateY(-8px) rotate(-45deg)";
+    } else {
+      bar1.style.transform = "none";
+      bar2.style.opacity = "1";
+      bar3.style.transform = "none";
+    }
+  }
+
+  // Populate nav user info from localStorage
+  (function () {
+    try {
+      const u = JSON.parse(localStorage.getItem("user"));
+      if (u) {
+        const name = u.name || "User";
+        const el = document.getElementById("navUserName");
+        const mob = document.getElementById("navMobileUserName");
+        if (el) el.textContent = name;
+        if (mob) mob.textContent = name;
+
+        // Profile Picture Handling
+        const imgEl = document.getElementById("navProfileImg");
+        const placeholderEl = document.getElementById("navProfilePlaceholder");
+        const mobImgEl = document.getElementById("navMobileProfileImg");
+        const mobPlaceholderEl = document.getElementById("navMobileProfilePlaceholder");
+
+        const updateAvatar = (src) => {
+          if (imgEl) { imgEl.src = src; imgEl.classList.remove("hidden"); }
+          if (placeholderEl) placeholderEl.classList.add("hidden");
+          if (mobImgEl) { mobImgEl.src = src; mobImgEl.classList.remove("hidden"); }
+          if (mobPlaceholderEl) mobPlaceholderEl.classList.add("hidden");
+        };
+
+        if (u.profilePic) {
+          updateAvatar(u.profilePic);
+        } else {
+          // Use UI Avatars for a more premium fallback than just a generic icon
+          const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=6366f1&color=fff&bold=true&size=128`;
+          updateAvatar(avatarUrl);
+        }
+
+        // Quick badge from cached rank
+        if (u.rank && u.rank !== "--") applyBadge(u.rank);
+      }
+    } catch (_) { }
+  })();
+
+  // Fetch live rank from API
+  (async function () {
+    try {
+      const token = localStorage.getItem("token");
+      // Agar token nahi hai toh aage badho hi mat, isse redirection loop ruk jayega
+      if (!token) return;
+
+      const res = await fetch("/api/quiz/rank", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      // Agar token expire ho chuka hai (401), toh sirf storage clear karo, redirect server sambhaal lega
+      if (res.status === 401) {
+        localStorage.clear();
+        return;
+      }
+
+      const data = await res.json();
+      if (data.success) {
+        applyBadge(data.rank);
+        const u = JSON.parse(localStorage.getItem("user")) || {};
+        u.rank = data.rank;
+        localStorage.setItem("user", JSON.stringify(u));
+      }
+    } catch (_) {
+      console.log("Not logged in or network error");
+    }
+  })();
+
+  // Highlight active nav link
+  (function () {
+    const path = window.location.pathname;
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      if (link.getAttribute("href") === path) {
+        link.classList.add("!text-[var(--text-main)]", "bg-[var(--bg-muted)]");
+      }
+    });
+  })();
+
+  // Initialize Lucide icons after DOM ready
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof lucide !== "undefined") lucide.createIcons();
+  });
+
+  function logout() {
+    try {
+      localStorage.clear();
+      sessionStorage.clear();
+
+      // Cookies clear karne ka logic (same as before)
+      document.cookie.split(";").forEach((c) => {
+        document.cookie = c
+          .replace(/^ +/, "")
+          .replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");
+      });
+
+      // 'replace' use karne se history clear ho jati hai
+      window.location.replace("/");
+
+    } catch (err) {
+      window.location.href = "/";
+    }
+  }
+
+  // ── Theme Toggle (dark → light → space → dark) ──
+  const themeCycle = ['dark', 'light', 'space'];
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    const idx = themeCycle.indexOf(current);
+    const next = themeCycle[(idx + 1) % themeCycle.length];
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    updateThemeIcons(next);
+  }
+
+  function updateThemeIcons(theme) {
+    const sunD = document.getElementById('themeIconSun');
+    const moonD = document.getElementById('themeIconMoon');
+    const spaceD = document.getElementById('themeIconSpace');
+    const sunM = document.getElementById('mobileThemeIconSun');
+    const moonM = document.getElementById('mobileThemeIconMoon');
+    const spaceM = document.getElementById('mobileThemeIconSpace');
+    const label = document.getElementById('mobileThemeLabel');
+
+    // Hide all first
+    [sunD, moonD, spaceD, sunM, moonM, spaceM].forEach(el => { if (el) el.classList.add('hidden'); });
+
+    if (theme === 'light') {
+      if (sunD) sunD.classList.remove('hidden');
+      if (sunM) sunM.classList.remove('hidden');
+      if (label) label.textContent = 'Light Mode';
+    } else if (theme === 'space') {
+      if (spaceD) spaceD.classList.remove('hidden');
+      if (spaceM) spaceM.classList.remove('hidden');
+      if (label) label.textContent = 'Space Mode';
+    } else {
+      if (moonD) moonD.classList.remove('hidden');
+      if (moonM) moonM.classList.remove('hidden');
+      if (label) label.textContent = 'Dark Mode';
+    }
+  }
+
+  // Set initial icon state
+  (function () {
+    const t = document.documentElement.getAttribute('data-theme') || 'dark';
+    updateThemeIcons(t);
+  })();
+
+  // 3. User Info Populate Check
+  (function () {
+    const token = localStorage.getItem("token");
+    if (!token) return; // Agar logged in nahi hai toh user info mat bharo
+
+    try {
+      const u = JSON.parse(localStorage.getItem("user"));
+      if (u) {
+        const name = u.name || "User";
+        if (document.getElementById("navUserName")) document.getElementById("navUserName").textContent = name;
+        if (document.getElementById("navMobileUserName")) document.getElementById("navMobileUserName").textContent = name;
+
+        // Profile Picture Handling
+        const imgEl = document.getElementById("navProfileImg");
+        const placeholderEl = document.getElementById("navProfilePlaceholder");
+        const mobImgEl = document.getElementById("navMobileProfileImg");
+        const mobPlaceholderEl = document.getElementById("navMobileProfilePlaceholder");
+
+        const updateAvatar = (src) => {
+          if (imgEl) { imgEl.src = src; imgEl.classList.remove("hidden"); }
+          if (placeholderEl) placeholderEl.classList.add("hidden");
+          if (mobImgEl) { mobImgEl.src = src; mobImgEl.classList.remove("hidden"); }
+          if (mobPlaceholderEl) mobPlaceholderEl.classList.add("hidden");
+        };
+
+        if (u.profilePic) {
+          updateAvatar(u.profilePic);
+        } else {
+          const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=6366f1&color=fff&bold=true&size=128`;
+          updateAvatar(avatarUrl);
+        }
+
+        if (u.rank && u.rank !== "--") applyBadge(u.rank);
+      }
+    } catch (_) { }
+  })();
+</script>
+
